@@ -2,29 +2,41 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>儿童学习乐园</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>学习乐园 · 趣味数学和快乐英语</title>
+    <link rel="icon" href="assets/mascot.svg">
     <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/park.js"></script>
 </head>
-<body>
-    <div class="container">
-        <h1 style="text-align: center;">🎓 学习乐园</h1>
-        <p style="text-align: center; color: #777;">选择一个课程开始吧！</p>
-        
-        <div class="menu-grid">
-            <a href="math_basic.html" style="text-decoration: none;">
-                <div class="btn" style="height: 150px; display: flex; flex-direction: column; justify-content: center; border-bottom-color: #e5be01; background: #ffc800; color: white;">
-                    <span style="font-size: 3rem;">123</span>
-                    <span>数学基础</span>
+<body class="home">
+    <header id="topbar"></header>
+    <main class="home-main">
+        <img class="balloon" src="assets/balloon.svg" alt="">
+        <img class="plane" src="assets/plane.svg" alt="">
+        <h1 class="headline">今天想学什么？</h1>
+        <nav class="subjects" aria-label="选择课程">
+            <a class="subject math" href="math_basic.html">
+                <img class="cover" src="assets/math.webp" width="960" height="540" alt="小狐狸和数字积木">
+                <div class="subject-body">
+                    <h2>趣味数学</h2>
+                    <p>数一数 · 比大小 · 加减乘除</p>
+                    <span class="primary">开始学习</span>
                 </div>
             </a>
-            
-            <!-- 预留扩展 -->
-            <div class="btn" style="height: 150px; display: flex; flex-direction: column; justify-content: center; opacity: 0.5; cursor: not-allowed;">
-                <span style="font-size: 3rem;">ABC</span>
-                <span>英语基础 (开发中)</span>
-            </div>
-        </div>
-    </div>
+            <a class="subject english" href="english_basic.html">
+                <img class="cover" src="assets/english.webp" width="960" height="540" alt="小兔子和字母故事书">
+                <div class="subject-body">
+                    <h2>快乐英语</h2>
+                    <p>学单词 · 练对话 · 读故事</p>
+                    <span class="primary">开始学习</span>
+                </div>
+            </a>
+        </nav>
+        <button class="daily" id="daily-goal" aria-haspopup="dialog">
+            <span id="goal-name">今日目标</span>
+            <span id="goal-stars" aria-hidden="true"></span>
+            <span class="goal-count"><b id="today">0</b> / 10</span>
+        </button>
+    </main>
 </body>
 </html>

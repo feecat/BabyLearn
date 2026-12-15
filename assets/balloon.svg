@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 142">
+ <defs>
+  <linearGradient id="basket" x2="100%" y2="0">
+   <stop stop-color="#a45119"/><stop offset=".35" stop-color="#ffb44f"/><stop offset="1" stop-color="#ad5016"/>
+  </linearGradient>
+  <radialGradient id="shade" cx=".3" cy=".19" r=".8">
+   <stop stop-color="white" stop-opacity=".55"/><stop offset=".48" stop-color="white" stop-opacity="0"/>
+   <stop offset=".78" stop-color="#ea4409" stop-opacity=".12"/><stop offset="1" stop-color="#af3a00" stop-opacity=".45"/>
+  </radialGradient>
+  <path id="shape" d="M54 2C22 2 3 24 4 50C5 77 35 91 42 103Q55 108 68 103C75 91 105 77 106 50C107 24 87 2 54 2Z"/>
+ </defs>
+ <path d="M40 98L45 123M70 98L65 123M55 102V122" stroke="#87512c" stroke-width="3"/>
+ <rect x="41" y="119" width="28" height="20" rx="6" fill="url(#basket)"/>
+ <rect x="38" y="116" width="34" height="7" rx="3.5" fill="#ed8923"/>
+ <use href="#shape" fill="#ff6153"/>
+ <path d="M55 2C32 2 18 26 19 49S42 91 46 104L64 104C68 91 90 72 91 49S78 2 55 2Z" fill="#fff8d1"/>
+ <path d="M55 2C42 2 35 28 36 50S49 94 51 105H59C61 94 73 72 74 50S68 2 55 2Z" fill="#ffb729"/>
+ <use href="#shape" fill="url(#shade)"/>
+ <path d="M16 35Q19 25 29 17" fill="none" stroke="#fff9db" stroke-opacity=".76" stroke-width="5" stroke-linecap="round"/>
+ <rect x="41" y="100" width="28" height="7" rx="3.5" fill="#f66b36"/>
+</svg>

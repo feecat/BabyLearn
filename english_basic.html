@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>快乐英语 · 学习乐园</title>
+    <link rel="icon" href="assets/mascot.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lesson.css">
+    <link rel="stylesheet" href="css/flashcards.css">
+    <link rel="stylesheet" href="css/english.css">
+    <script defer src="js/park.js"></script>
+    <script defer src="js/english_vocabulary.js"></script>
+    <script defer src="js/english_sentences.js"></script>
+    <script defer src="js/english_reading.js"></script>
+    <script defer src="js/english_questions.js"></script>
+    <script defer src="js/flashcards.js"></script>
+    <script defer src="js/english_engine.js"></script>
+    <script defer src="js/lesson.js"></script>
+</head>
+<body class="english">
+    <header id="topbar"></header>
+    <main id="app-container">
+        <section id="setup-screen">
+            <div class="lesson-nav">
+                <a href="index.html" class="back-home">返回首页</a>
+                <h1 class="headline">快乐英语</h1>
+                <button id="extra" class="primary">单词翻翻卡</button>
+            </div>
+            <div class="panel english-settings">
+                <div id="levels" role="group" aria-label="学习级别"></div>
+                <div id="settings"></div>
+            </div>
+            <div id="chapters"></div>
+        </section>
+        <section id="flashcards" hidden></section>
+        <section id="game-screen" class="panel" hidden></section>
+        <section id="result-screen" class="panel" hidden></section>
+    </main>
+</body>
+</html>

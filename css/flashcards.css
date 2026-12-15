@@ -1,0 +1,237 @@
+#word-filter, #flashcards .fc-topic {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 14px;
+    font-size: 15px;
+    background: #e2f4ff;
+    color: #125d99;
+    border: 2px solid #bddeff;
+    border-radius: 15px;
+}
+#word-filter::after, .fc-topic::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+#word-topics {
+    width: 680px;
+    max-width: 94vw;
+    padding: 24px;
+}
+#word-topics[open] {
+    display: flex;
+    flex-direction: column;
+    max-height: 92vh;
+    max-height: 92dvh;
+}
+#word-topics p { margin: 6px auto 16px; }
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 3px;
+}
+.topic-grid button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: #f0f6fd;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    padding: 8px 2px;
+    font-size: 16px;
+}
+.topic-grid span { font-size: 26px; line-height: 1.2; }
+.topic-grid .all-topics { grid-column: 1 / -1; flex-direction: row; gap: 10px; }
+.topic-grid button:hover, #word-filter:hover { background: #dff1ff; }
+.topic-grid button[aria-pressed=true] {
+    background: #dff2ff;
+    border-color: #299bf3;
+    color: #125d99;
+}
+
+#flashcards {
+    width: min(100%, 730px);
+    margin: 0 auto;
+    color: #213e66;
+    text-align: center;
+}
+
+#flashcards .fc-panel {
+    display: grid;
+    gap: clamp(12px, 2.5vh, 22px);
+    padding: clamp(10px, 2.5vw, 20px);
+    border-radius: 32px;
+    background: white;
+    box-shadow: 0 6px #c5e4f4, 0 14px 32px #39668b24;
+}
+
+#flashcards button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .3em;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    color: inherit;
+    font: inherit;
+    font-weight: 800;
+    background: #ecf6ff;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform .16s;
+}
+
+#flashcards button:focus-visible {
+    outline: 3px solid #22497e;
+    outline-offset: 3px;
+}
+
+#flashcards .fc-heading {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto 1fr;
+    font-size: clamp(13px, 3.5vw, 17px);
+}
+
+#flashcards h1 {
+    font-size: clamp(21px, 5vw, 30px);
+    margin: 0;
+}
+
+#flashcards .fc-exit { justify-self: start; gap: 0; padding: 0 10px 0 4px; }
+#flashcards .fc-count { justify-self: end; font-weight: 800; color: #45648d; padding-right: 8px; }
+
+#flashcards .fc-topics button { padding: 6px 0; }
+
+#flashcards .fc-card {
+    display: block;
+    width: 100%;
+    perspective: 1200px;
+    background: transparent;
+    border-radius: 24px;
+}
+
+#flashcards .fc-sheet {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform .4s ease;
+}
+
+#flashcards .fc-sheet.flipped,
+#flashcards .fc-reverse { transform: rotateY(180deg); }
+
+#flashcards .fc-face {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: clamp(8px, 1.3vh, 16px);
+    min-height: clamp(210px, 38vh, 360px);
+    padding: 16px 8px;
+    border: 3px solid #ffdc78;
+    border-radius: 24px;
+    background: radial-gradient(ellipse at 50% 40%, #fffef8, #fff1bf);
+    box-shadow: 0 4px #f4c95c, inset 0 0 0 5px #ffffffa6;
+    backface-visibility: hidden;
+}
+
+#flashcards .fc-reverse {
+    border-color: #91d5fa;
+    background: radial-gradient(ellipse at 50% 40%, white, #d7f3ff);
+    box-shadow: 0 4px #73c4f1, inset 0 0 0 5px #ffffffa6;
+}
+
+#flashcards .fc-picture {
+    position: relative;
+    font: clamp(80px, min(26vw, 15vh), 144px)/1.2 "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    filter: drop-shadow(0 .04em .02em #7343101f);
+}
+
+#flashcards .fc-picture::before,
+#flashcards .fc-picture::after {
+    content: "";
+    position: absolute;
+    width: .28em;
+    height: .36em;
+    background: #ffb72f;
+    clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+}
+
+#flashcards .fc-picture::before { left: -.5em; top: .18em; }
+#flashcards .fc-picture::after { right: -.5em; bottom: .12em; transform: scale(.76); }
+#flashcards .fc-face strong { font-size: clamp(34px, min(10vw, 6.7vh), 60px); line-height: 1.2; }
+#flashcards .fc-prompt {
+    display: flex;
+    align-items: center;
+    gap: .35em;
+    color: #77551c;
+    font-size: clamp(14px, 3.5vw, 17px);
+}
+#flashcards .fc-reverse .fc-prompt { color: #24628e; }
+
+#flashcards .fc-controls, #flashcards .fc-topics {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1fr;
+    gap: clamp(8px, 2vw, 16px);
+    width: min(100%, 560px);
+    margin: 4px auto;
+    font-size: clamp(14px, 3.8vw, 19px);
+}
+
+#flashcards .fc-controls button {
+    min-height: clamp(44px, 6.5vh, 56px);
+    box-shadow: 0 4px #c4dfef;
+}
+
+#flashcards .fc-next svg, #flashcards .fc-next-topic svg { transform: rotate(180deg); }
+#flashcards .fc-play {
+    background: linear-gradient(#2185de, #106ac7);
+    box-shadow: 0 4px #0b54aa;
+    color: white;
+}
+
+#flashcards .fc-notice { font-size: clamp(14px, 3.5vw, 17px); font-weight: 700; }
+#flashcards .fc-notice:empty { display: none; }
+
+@media (max-width: 790px) {
+    .english #settings { flex-wrap: wrap; gap: 10px 24px; }
+}
+@media (max-width: 620px) {
+    #word-filter { width: 154px; padding: 9px 4px; }
+    #word-topics { padding: 18px 12px; border-radius: 24px; }
+    #word-topics h2 { font-size: 20px; }
+    .topic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .topic-grid button { padding: 5px 0; font-size: 14px; border-radius: 12px; }
+    .topic-grid span { font-size: 22px; }
+}
+
+@media (max-height: 640px) {
+    #flashcards .fc-panel { gap: 10px; }
+    #flashcards .fc-face { min-height: 200px; padding-block: 10px; }
+}
+
+@media (hover: hover) {
+    #flashcards button:hover { transform: translateY(-2px); }
+}
+
+#flashcards button:active { transform: translateY(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+    #flashcards button,
+    #flashcards .fc-sheet { transition: none; }
+    #flashcards button:hover,
+    #flashcards button:active { transform: none; }
+}

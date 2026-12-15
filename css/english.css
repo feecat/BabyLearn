@@ -1,0 +1,184 @@
+/* 分级和主题是独立的选择。同一主题在不同级别有不同的词。 */
+.english-settings { padding: 14px 20px 0; border-radius: 26px; }
+#levels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    border-bottom: 2px solid #e5f1fa;
+    padding-bottom: 14px;
+}
+#levels button {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 9px;
+    row-gap: 4px;
+    align-items: center;
+    text-align: left;
+    padding: 12px;
+    border-radius: 16px;
+    background: #f1f6fc;
+    border: 2px solid transparent;
+}
+#levels strong { font-size: 17px; }
+#levels span { grid-row: 1 / 3; font-size: 26px; }
+#levels small { color: var(--muted); font-size: 13px; font-weight: 500; }
+#levels button[aria-pressed=true] {
+    border-color: #269bf3;
+    background: #e1f4ff;
+    box-shadow: 0 3px #269bf3;
+    color: #1064b5;
+}
+#levels button[aria-pressed=true] small { color: #2566a1; }
+#levels button:hover { border-color: #91ccfb; }
+.english #settings { padding-inline: 0; }
+.level-badge, #flashcards h1 small {
+    background: #e6f5ff;
+    color: #126bb1;
+    font-size: 14px;
+    padding: 4px 10px;
+    border-radius: 14px;
+}
+#flashcards h1 small { display: inline-block; vertical-align: middle; margin-left: 8px; }
+
+/* 词图在翻卡、识词、听力和拼写提示中共用。 */
+.word-icon {
+    display: inline-block;
+    white-space: nowrap;
+    vertical-align: middle;
+    line-height: 1.2;
+    font-family: "Trebuchet MS", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+.word-icon.swatch {
+    width: 1em;
+    height: 1em;
+    border: 1px solid #1833522b;
+    border-radius: 50%;
+    text-indent: 110%;
+    overflow: hidden;
+    box-shadow: inset 0 -.05em .05em #17213a14;
+}
+.word-icon.numeral { font-size: .82em; font-weight: bold; color: #1a6bc1; }
+[data-chapter="listen"] .btn-choice, .english .expression[data-caption] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+[data-chapter="listen"] .btn-choice { min-height: 98px; }
+.english [data-caption]::after {
+    content: attr(data-caption);
+    font: 700 16px/1.3 "Microsoft YaHei", sans-serif;
+    white-space: normal;
+}
+.english .expression[data-caption]::after { font-size: 20px; }
+#flashcards .fc-picture { display: grid; place-items: center; min-height: 1.2em; }
+
+/* 朗读、阅读、问答 */
+[data-chapter="soundLetters"] .speech, [data-chapter="dictation"] .speech,
+[data-chapter="listenPhrase"] .speech { min-height: 84px; }
+[data-chapter="soundLetters"] .listen, [data-chapter="dictation"] .listen,
+[data-chapter="listenPhrase"] .listen { font-size: 21px; padding: 13px 18px; border-radius: 32px; }
+[data-chapter="sequence"] .expression { word-spacing: .25em; }
+.english .expression mark { color: #20753b; background: #dcfacb; border-radius: .18em; }
+[data-chapter="soundLetters"] .expression, [data-chapter="dictation"] .expression {
+    font-size: clamp(28px, 7.4vw, 52px);
+}
+[data-chapter="dictation"] .btn-choice { font-size: clamp(17px, 4.7vw, 28px); }
+[data-chapter="listenPhrase"] .expression, [data-chapter="cloze"] .expression,
+[data-chapter="reading"] .expression, [data-chapter="dialogs"] .expression {
+    white-space: normal;
+    min-height: 64px;
+    font-size: clamp(23px, 4.9vw, 34px);
+    line-height: 1.35;
+    padding: 8px;
+    text-wrap: balance;
+}
+[data-chapter="reading"] .expression {
+    text-align: left;
+    text-wrap: wrap;
+    padding: 16px 20px;
+    font-size: clamp(19px, 3.6vw, 26px);
+    line-height: 1.5;
+    background: #f0f8ff;
+    border-radius: 18px;
+}
+[data-chapter="dialogs"] .expression { background: #e6f5ff; padding: 18px; border-radius: 20px 20px 20px 4px; }
+[data-chapter="dialogs"] .speech .reply { color: #287034; background: #e4f9d8; }
+[data-chapter="reading"] .btn-choice, [data-chapter="listenPhrase"] .btn-choice,
+[data-chapter="cloze"] .btn-choice, [data-chapter="dialogs"] .btn-choice {
+    min-height: 66px;
+    padding: 12px 8px;
+    font-size: clamp(17px, 3.6vw, 21px);
+    line-height: 1.35;
+}
+[data-chapter="arrange"] .cue, [data-chapter="cloze"] .cue {
+    font-size: clamp(17px, 3.8vw, 20px);
+    color: var(--muted);
+    margin-block: 10px;
+}
+
+/* 每个字母或单词独占一张卡片，重复的字母可以分别选择。 */
+.assembly { grid-column: 1 / -1; min-width: 0; }
+.assembled {
+    display: grid;
+    place-items: center;
+    min-height: 70px;
+    padding: 12px;
+    background: #f0f9ff;
+    border: 2px dashed #72bdfa;
+    border-radius: 18px;
+    font-size: clamp(20px, 4vw, 26px);
+    line-height: 1.3;
+    text-align: center;
+    color: #155ca1;
+}
+[data-chapter="build"] .assembled:not(.empty) { font-size: clamp(24px, 6vw, 36px); letter-spacing: .055em; }
+.assembled.empty { font-size: 16px; color: var(--muted); }
+.tile-bank, .tile-actions { display: flex; justify-content: center; gap: 10px; }
+.tile-bank { flex-wrap: wrap; margin: 18px auto 24px; }
+.tile-bank button {
+    min-width: 48px;
+    min-height: 50px;
+    font-size: 20px;
+    border-radius: 14px;
+    padding: 6px 13px;
+    border: 2px solid #ffda83;
+    color: #72480e;
+    background: #fff6d5;
+    box-shadow: 0 3px #f2c360;
+}
+[data-chapter="build"] .tile-bank button { font-size: 26px; }
+.tile-bank button:enabled:active { transform: translateY(3px); box-shadow: none; }
+.tile-bank button:disabled { border-color: transparent; color: #8da6bd; background: #edf4fa; box-shadow: none; }
+.tile-actions button { border-radius: 16px; font-size: 17px; padding: 12px 20px; }
+.tile-actions button:not(.primary) { background: #e8f4ff; color: #16629f; }
+.tile-actions button:disabled { opacity: .55; }
+@media (max-width: 860px) {
+    .english-settings { padding-inline: 14px; }
+    #levels button { padding: 9px 4px; text-align: center; justify-content: center; display: flex; flex-wrap: wrap; }
+    #levels small { flex-basis: 100%; }
+    #levels strong { font-size: 16px; }
+    #levels span { font-size: 21px; }
+}
+@media (max-width: 620px) {
+    .english-settings { padding: 11px 11px 0; }
+    #levels { gap: 5px; padding-bottom: 12px; }
+    #levels button { flex-direction: column; gap: 4px; border-radius: 12px; }
+    #levels strong { font-size: 14px; }
+    #levels small { display: none; }
+    #flashcards h1 small { margin-left: 4px; font-size: 12px; padding: 3px 6px; }
+    .english #settings { padding: 12px 5px; }
+    .english .progress-row { gap: 7px; }
+    [data-chapter="dialogs"] .expression { padding: 10px; }
+    [data-chapter="dialogs"] #options-area { grid-template-columns: 1fr; gap: 10px; }
+    [data-chapter="dialogs"] .btn-choice { padding: 8px; min-height: 45px; }
+    .tile-bank { gap: 9px; }
+    .tile-bank button { min-height: 42px; min-width: 38px; padding: 5px 9px; font-size: 18px; }
+    .tile-actions button { padding: 10px 14px; font-size: 16px; }
+}
+@media (max-width: 370px) {
+    #levels strong { font-size: 12px; }
+    .tile-actions button { padding: 9px; font-size: 15px; }
+    #flashcards .fc-heading h1 { font-size: 18px; }
+}
